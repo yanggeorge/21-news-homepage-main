@@ -1,0 +1,80 @@
+/* 1. 所有的 @import 必须排在最前面 */
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap");
+@import "tailwindcss";
+
+/* 2. 定义 Tailwind v4 主题变量 */
+@theme {
+  /* --- Colors --- */
+  --color-grey-900: #2a4144;
+  --color-grey-500: #86a2a5;
+  --color-white: #ffffff;
+  --color-green-600: #0c7d69;
+  --color-green-200: #e0f1e8;
+  --color-red: #d73c3c;
+
+  /* --- Spacing --- */
+  --spacing-100: 8px;
+  --spacing-150: 12px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-1600: 128px;
+
+  /* --- Default Font --- */
+  --font-karla: "Karla", sans-serif;
+}
+
+/* 3. Typography Logic - 预设基础变量 */
+:root {
+  --font-heading-base: 700 32px var(--font-karla);
+  --font-body-m-base: 18px var(--font-karla);
+  --font-body-s-base: 400 16px var(--font-karla);
+}
+
+/* 4. 定义 Typography Utility 类名 */
+
+/* Heading - Bold 32px */
+@utility typography-heading {
+  font: var(--font-heading-base);
+  line-height: 100%; /* 32px */
+  letter-spacing: -1px;
+}
+
+/* Body M Bold - Bold 18px */
+@utility typography-body-m-bold {
+  font: var(--font-body-m-base);
+  font-weight: 700;
+  line-height: 150%; /* 27px */
+  letter-spacing: 0%;
+}
+
+/* Body M - Regular 18px */
+@utility typography-body-m {
+  font: var(--font-body-m-base);
+  font-weight: 400;
+  line-height: 150%; /* 27px */
+  letter-spacing: 0%;
+}
+
+/* Body S - Regular 16px */
+@utility typography-body-s {
+  font: var(--font-body-s-base);
+  line-height: 150%; /* 24px */
+  letter-spacing: 0%;
+}
+
+/* 5. 基础样式重置 */
+@layer base {
+  html,
+  body {
+    @apply antialiased;
+    font-family: var(--font-karla);
+    background-color: var(--color-white);
+    color: var(--color-grey-900);
+  }
+
+  #root {
+    @apply min-h-svh flex flex-col;
+  }
+}
